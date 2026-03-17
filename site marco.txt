@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dr. Marco Aurélio França Alvarenga | Otorrinolaringologista</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== PALETA AZUL CLARO + AZUL ESCURO ===== */
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;}
+
+body{
+background:#0b1f3a;
+color:#eaf4ff;
+scroll-behavior:smooth;
+}
+
+header{
+position:fixed;
+width:100%;
+background:#07162b;
+z-index:1000;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:15px 8%;
+align-items:center;
+}
+
+nav h1{color:#5ecbff;font-size:18px;}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:linear-gradient(rgba(7,22,43,.8),rgba(7,22,43,.9)),
+url("https://images.unsplash.com/photo-1588776814546-ec7e9e2c63b8") center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h2{
+font-size:40px;
+color:#5ecbff;
+}
+
+.btn{
+background:#5ecbff;
+color:#07162b;
+padding:14px 28px;
+border-radius:30px;
+text-decoration:none;
+display:inline-block;
+margin-top:20px;
+font-weight:600;
+}
+
+/* SEÇÕES */
+
+section{padding:90px 8%;}
+
+.title{text-align:center;margin-bottom:40px;}
+.title h2{color:#5ecbff;}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:#0f2d55;
+padding:25px;
+border-radius:12px;
+text-align:center;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 20px #5ecbff55;
+}
+
+/* AGENDAMENTO */
+
+.agenda{
+max-width:450px;
+margin:auto;
+background:#0f2d55;
+padding:30px;
+border-radius:12px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:6px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:6px;
+background:#5ecbff;
+color:#07162b;
+font-weight:600;
+cursor:pointer;
+}
+
+/* STATUS */
+
+.status{
+margin-top:15px;
+text-align:center;
+font-weight:600;
+}
+
+/* WHATS */
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+padding:15px;
+border-radius:50%;
+color:white;
+text-decoration:none;
+font-size:22px;
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:#07162b;
+margin-top:50px;
+}
+
+@media(max-width:768px){
+.hero h2{font-size:28px;}
+section{padding:70px 5%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<h1>Dr. Marco Aurélio França Alvarenga</h1>
+<div>
+<a href="#especialidades">Especialidades</a>
+<a href="#agenda">Agendar</a>
+</div>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<h2>Otorrinolaringologia Especializada</h2>
+<p>Cuidados completos para ouvido, nariz e garganta.</p>
+<a href="#agenda" class="btn">Agendar Consulta</a>
+</div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades">
+
+<div class="title"><h2>Atendimentos</h2></div>
+
+<div class="cards">
+<div class="card">👂 Ouvido</div>
+<div class="card">👃 Nariz</div>
+<div class="card">🗣 Garganta</div>
+<div class="card">😴 Apneia do Sono</div>
+</div>
+
+</section>
+
+<!-- AGENDAMENTO AUTOMÁTICO -->
+<section id="agenda">
+
+<div class="title">
+<h2>Agendamento Online</h2>
+<p>Horários: 2ª a 6ª • 16:30 às 18:00</p>
+<p>Intervalo automático de 15 minutos</p>
+</div>
+
+<div class="agenda">
+
+<input id="nome" placeholder="Nome do paciente">
+
+<select id="horario"></select>
+
+<button onclick="agendar()">Confirmar Consulta</button>
+
+<div class="status" id="status"></div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Dr. Marco Aurélio França Alvarenga • Otorrinolaringologista
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5521999999999">💬</a>
+
+<script>
+
+/* ===== CONFIGURAÇÃO MÉDICA ===== */
+
+const horariosFixos=[
+"16:30",
+"16:45",
+"17:00",
+"17:15",
+"17:30"
+]; // máximo 5 consultas
+
+const LIMITE_DIA=5;
+
+/* ===== GERAR HORÁRIOS ===== */
+
+function carregarHorarios(){
+
+const select=document.getElementById("horario");
+select.innerHTML="";
+
+let hoje=new Date();
+let diaSemana=hoje.getDay(); // 0 domingo
+
+if(diaSemana===0 || diaSemana===6){
+bloquear("Atendimento apenas de segunda a sexta.");
+return;
+}
+
+let chave="agenda_"+hoje.toISOString().slice(0,10);
+let agenda=JSON.parse(localStorage.getItem(chave))||[];
+
+if(agenda.length>=LIMITE_DIA){
+bloquear("Agenda de hoje encerrada. Novas consultas liberadas amanhã.");
+return;
+}
+
+horariosFixos.forEach(h=>{
+
+if(!agenda.includes(h)){
+let op=document.createElement("option");
+op.value=h;
+op.textContent=h;
+select.appendChild(op);
+}
+
+});
+
+}
+
+/* ===== AGENDAR ===== */
+
+function agendar(){
+
+let nome=document.getElementById("nome").value;
+let horario=document.getElementById("horario").value;
+
+if(nome===""){
+alert("Digite o nome");
+return;
+}
+
+let hoje=new Date();
+let chave="agenda_"+hoje.toISOString().slice(0,10);
+
+let agenda=JSON.parse(localStorage.getItem(chave))||[];
+
+agenda.push(horario);
+
+localStorage.setItem(chave,JSON.stringify(agenda));
+
+document.getElementById("status").innerText=
+"Consulta confirmada às "+horario;
+
+carregarHorarios();
+
+}
+
+/* ===== BLOQUEIO ===== */
+
+function bloquear(msg){
+
+document.getElementById("horario").innerHTML="";
+document.querySelector("button").disabled=true;
+document.getElementById("status").innerText=msg;
+
+}
+
+/* INICIAR */
+
+carregarHorarios();
+
+</script>
+
+</body>
+</html>
